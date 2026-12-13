@@ -1,5 +1,23 @@
 # Architecture Reference
 
+## Contents
+- [Multi-Module Project Layout](#multi-module-project-layout)
+- [Sealed UiState Pattern](#sealed-uistate-pattern)
+- [Sealed UiEvent Pattern](#sealed-uievent-pattern)
+- [Complete ViewModel Pattern](#complete-viewmodel-pattern)
+- [Hilt Module Patterns](#hilt-module-patterns)
+  - [NetworkModule](#networkmodule)
+  - [DatabaseModule](#databasemodule)
+  - [RepositoryModule](#repositorymodule)
+- [Repository Interface (Domain Layer)](#repository-interface-domain-layer)
+- [Repository Implementation (Data Layer)](#repository-implementation-data-layer)
+- [Offline-First with networkBoundResource](#offline-first-with-networkboundresource)
+- [Result<T> for Suspend Operations](#resultt-for-suspend-operations)
+- [SavedStateHandle for Process Death Survival](#savedstatehandle-for-process-death-survival)
+- [Use Case Pattern](#use-case-pattern)
+
+---
+
 ## Multi-Module Project Layout
 
 Structure large apps as a multi-module Gradle project. The standard layout:

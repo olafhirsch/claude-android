@@ -1,25 +1,21 @@
 # claude-android
 
-Personal [Claude Code](https://claude.ai/code) toolkit for Android development — commands and skills in one place.
+Personal [Claude Code](https://claude.ai/code) toolkit for Android development, packaged as [skills](https://code.claude.com/docs/en/skills).
 
 ## What's included
 
-### Commands (`/slash` commands)
+Every skill can be run as a `/slash` command. Unless marked *manual only*, Claude may also use it on its own when the conversation calls for it.
 
-| Command | What it does |
+| Skill | What it does |
 |---|---|
-| `/android-run` | Build, install, and launch the app on the emulator |
 | `/android-build` | Build the debug APK (`assembleDebug`) |
-| `/android-check` | Full quality gate: build → unit tests → lint |
-| `/android-lint` | Run lint and report issues by severity |
 | `/android-test` | Run unit tests and report pass/fail counts |
-| `/android-logcat` | Capture and analyze logcat output from the running app |
-
-### Skills (context-triggered)
-
-| Skill | Triggers on |
-|---|---|
-| `android-dev` | "create an Android app", "add Jetpack Compose screen", "set up MVVM", "create a ViewModel", "add Room database", "configure Hilt", and more |
+| `/android-lint` | Run lint and report issues by severity |
+| `/android-check` | Full quality gate: build → unit tests → lint |
+| `/android-logcat [file]` | Capture and analyze the running app's logcat, or analyze a log file exported from the device |
+| `/android-run [device\|emulator]` | Build, install and launch on a physical device (preferred) or the emulator. *Manual only* |
+| `/android-add-logging [always\|settings]` | Add an on-device circular file logger with a "Share debug log" button. *Manual only* |
+| `android-dev` | Android/Kotlin conventions (Compose, MVVM, Hilt, Room, typed navigation, testing). Loaded automatically for Android work |
 
 ## Installation
 
@@ -29,7 +25,7 @@ cd ~/Documents/Projects/claude-android
 bash install.sh
 ```
 
-Restart Claude Code. Commands and skills are active from the next session.
+Skills are copied to `~/.claude/skills/`. If an older version of this toolkit installed them as `~/.claude/commands/android-*.md`, the installer removes those files.
 
 ## Updating
 
@@ -39,58 +35,51 @@ git pull
 bash install.sh
 ```
 
-## Modifying a command or skill
-
-Edit the file in this repo, then run `bash install.sh` to push the changes into `~/.claude/`.
+## Layout
 
 ```
-claude-android/
-  commands/
-    android-run.md
-    android-build.md
-    android-check.md
-    android-lint.md
-    android-test.md
-    android-logcat.md
-  skills/
-    android-dev/
-      SKILL.md
-      references/
-      examples/
-  install.sh
-  README.md
+skills/
+  android-build/
+    SKILL.md
+    scripts/gradle.sh        # shared Gradle runner: finds project root + JDK (used by build/test/lint/check/run/add-logging)
+  android-test/SKILL.md
+  android-lint/SKILL.md
+  android-check/SKILL.md
+  android-run/
+    SKILL.md
+    scripts/emulator.sh      # finds the SDK emulator, lists/starts AVDs
+  android-logcat/
+    SKILL.md
+    scripts/dedup.awk        # collapses repeated logcat lines
+  android-add-logging/
+    SKILL.md
+    templates/               # CircularFileLogger.kt, shareLogFile.kt
+  android-dev/
+    SKILL.md
+    references/              # loaded on demand
+    examples/
+install.sh
 ```
 
-## Adding a new command
+Several skills call `../android-build/scripts/gradle.sh`, so install them together (which `install.sh` does).
 
-Create a new `.md` file in `commands/` with a YAML frontmatter block:
+## Adding or changing a skill
+
+Create or edit `skills/<name>/SKILL.md`, then run `bash install.sh`. Follow Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices):
 
 ```markdown
 ---
-allowed-tools: Bash(adb*), Bash(./gradlew*)
-description: One-line description shown in the /help list
----
-
-## My Command
-
-Instructions for Claude...
-```
-
-Then run `bash install.sh`.
-
-## Adding a new skill
-
-Create a directory under `skills/` with a `SKILL.md`:
-
-```markdown
----
-name: my-skill
-description: This skill should be used when the user asks to "..."
+name: my-skill                       # lowercase, digits, hyphens; ≤ 64 chars
+description: Does X and Y. Use when the user asks to … .   # third person: what + when; ≤ 1024 chars
+argument-hint: "[arg]"               # optional
+disable-model-invocation: true       # optional: only the user can trigger it (for side effects)
+allowed-tools: Bash(adb *) Read      # optional: tools usable without prompting
 ---
 
 # My Skill
 
-...
+Concise instructions. Refer to the arguments as $ARGUMENTS / $0.
+Bundle scripts next to SKILL.md and call them via "${CLAUDE_SKILL_DIR}/scripts/...".
 ```
 
-Then run `bash install.sh`.
+Keep `SKILL.md` under 500 lines, link reference files one level deep, give reference files over 100 lines a table of contents, and don't hard-code version numbers that will go stale.

@@ -1,5 +1,41 @@
 # Jetpack Compose Reference
 
+## Contents
+- [Layout Fundamentals](#layout-fundamentals)
+  - [Column and Row](#column-and-row)
+  - [Lazy Lists and Grids](#lazy-lists-and-grids)
+  - [Scaffold with Material 3](#scaffold-with-material-3)
+- [Material 3 Theming](#material-3-theming)
+  - [Theme Setup](#theme-setup)
+  - [Typography](#typography)
+- [State and Recomposition Performance](#state-and-recomposition-performance)
+  - [derivedStateOf](#derivedstateof)
+  - [key() in Lazy Lists](#key-in-lazy-lists)
+  - [@Stable and @Immutable](#stable-and-immutable)
+  - [remember and rememberSaveable](#remember-and-remembersaveable)
+- [Side Effects](#side-effects)
+  - [LaunchedEffect](#launchedeffect)
+  - [DisposableEffect](#disposableeffect)
+  - [SideEffect](#sideeffect)
+  - [rememberCoroutineScope](#remembercoroutinescope)
+- [Animations](#animations)
+  - [AnimatedVisibility](#animatedvisibility)
+  - [animateContentSize](#animatecontentsize)
+  - [animate*AsState](#animateasstate)
+  - [Transition API](#transition-api)
+- [Accessibility](#accessibility)
+  - [contentDescription](#contentdescription)
+  - [semantics modifier](#semantics-modifier)
+  - [Minimum touch target size](#minimum-touch-target-size)
+  - [Testing accessibility](#testing-accessibility)
+- [Previews](#previews)
+  - [Basic Preview](#basic-preview)
+  - [PreviewParameter](#previewparameter)
+  - [Dark Mode and Font Scale Previews](#dark-mode-and-font-scale-previews)
+- [State Hoisting Pattern Summary](#state-hoisting-pattern-summary)
+
+---
+
 ## Layout Fundamentals
 
 Compose uses three primary layout composables. Choose based on direction of arrangement:

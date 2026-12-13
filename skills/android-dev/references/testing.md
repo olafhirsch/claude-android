@@ -1,5 +1,26 @@
 # Testing Reference
 
+## Contents
+- [Test Pyramid](#test-pyramid)
+- [Test Dependencies](#test-dependencies)
+- [Unit Testing ViewModels](#unit-testing-viewmodels)
+  - [TestCoroutineRule](#testcoroutinerule)
+  - [ViewModel Test Pattern](#viewmodel-test-pattern)
+  - [Turbine API Summary](#turbine-api-summary)
+- [Fake Repositories](#fake-repositories)
+- [Room In-Memory Database](#room-in-memory-database)
+- [Hilt Testing](#hilt-testing)
+  - [Unit Tests with Hilt (not recommended)](#unit-tests-with-hilt-not-recommended)
+  - [Instrumented Tests with @HiltAndroidTest](#instrumented-tests-with-hiltandroidtest)
+- [Compose UI Testing](#compose-ui-testing)
+  - [createComposeRule](#createcomposerule)
+  - [Semantic Matchers](#semantic-matchers)
+  - [waitUntil for Async Operations](#waituntil-for-async-operations)
+  - [Testing Navigation](#testing-navigation)
+- [Use Case Unit Tests](#use-case-unit-tests)
+
+---
+
 ## Test Pyramid
 
 Target this distribution across the test suite:
@@ -27,18 +48,18 @@ Run the full test suite with:
 
 ## Test Dependencies
 
-Add to each module's `build.gradle.kts`:
+Look up current stable versions (see `compatibility.md`) and replace each `<…>`:
 
 ```toml
 # libs.versions.toml
 [versions]
-junit = "4.13.2"
-junit5 = "5.11.4"
-mockk = "1.13.14"
-turbine = "1.2.0"
-coroutines-test = "1.10.1"   # Match kotlinx-coroutines version
-espresso = "3.6.1"
-hilt-testing = "2.54"        # Match hilt version
+junit = "<junit4>"
+junit5 = "<junit5>"
+mockk = "<mockk>"
+turbine = "<turbine>"
+coroutines-test = "<kotlinx-coroutines>"   # Match kotlinx-coroutines version
+espresso = "<espresso>"
+hilt-testing = "<hilt>"        # Match hilt version
 
 [libraries]
 # Unit test

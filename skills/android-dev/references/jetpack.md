@@ -1,5 +1,31 @@
 # Jetpack Libraries Reference
 
+## Contents
+- [Navigation Component (Compose)](#navigation-component-compose)
+  - [Setup](#setup)
+  - [Route Definitions](#route-definitions)
+  - [NavHost Setup](#navhost-setup)
+  - [Nested Graphs](#nested-graphs)
+  - [Clearing the Back Stack](#clearing-the-back-stack)
+  - [Bottom Navigation](#bottom-navigation)
+  - [Deep Links](#deep-links)
+  - [ViewModel in Navigation Destinations](#viewmodel-in-navigation-destinations)
+- [DataStore](#datastore)
+  - [Preferences DataStore](#preferences-datastore)
+- [WorkManager](#workmanager)
+  - [CoroutineWorker](#coroutineworker)
+  - [Scheduling Work](#scheduling-work)
+  - [Chaining Work](#chaining-work)
+  - [Observing Work State](#observing-work-state)
+- [Paging 3](#paging-3)
+  - [Dependencies](#dependencies)
+  - [PagingSource (Network only)](#pagingsource-network-only)
+  - [RemoteMediator (Network + Room cache)](#remotemediator-network--room-cache)
+  - [Repository with Pager](#repository-with-pager)
+  - [Compose UI](#compose-ui)
+
+---
+
 ## Navigation Component (Compose)
 
 Use `androidx.navigation:navigation-compose` version 2.8+. Navigation 2.8 introduces type-safe routes via `@Serializable` Kotlin classes, eliminating string-based routing and argument bundles entirely.
@@ -8,8 +34,8 @@ Use `androidx.navigation:navigation-compose` version 2.8+. Navigation 2.8 introd
 
 ```kotlin
 // libs.versions.toml
-navigation = "2.8.7"
-kotlinx-serialization = "1.8.0"
+navigation = "<navigation>"            # latest stable; type-safe routes need 2.8+
+kotlinx-serialization = "<kotlinx-serialization>"
 
 // Module build.gradle.kts
 alias(libs.plugins.kotlin.serialization)
@@ -239,7 +265,7 @@ class UserPreferencesRepository @Inject constructor(
 }
 ```
 
-**Never** access `DataStore.data` from the main thread. Collect in `viewModelScope` or map in a `Flow` chain.
+DataStore reads are asynchronous: collect `DataStore.data` as a `Flow` (in `viewModelScope` or a Flow chain). Avoid `runBlocking { dataStore.data.first() }` on the main thread, because it blocks UI and can cause ANRs.
 
 ---
 
@@ -387,7 +413,7 @@ Use `androidx.paging:paging-compose` for paginated lists from network or databas
 
 ```toml
 # libs.versions.toml
-paging = "3.3.5"
+paging = "<paging>"   # latest stable
 
 [libraries]
 paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging" }
