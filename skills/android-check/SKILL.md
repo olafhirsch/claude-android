@@ -17,8 +17,8 @@ Exit code 2 means no Android project was found and 3 means no Java was found. Re
 Run the steps in order:
 
 1. **Build** with `assembleDebug`. On failure, show only the meaningful error lines (`e:` / `error:`, the failed task, `What went wrong`), mark the step FAILED and stop. A broken build makes the test and lint results meaningless.
-2. **Unit tests** with `test`. Get counts from `*/build/test-results/test*UnitTest/*.xml`. On failure, list each failing `Class.method` with its assertion message (no full stack traces), mark FAILED and stop.
-3. **Lint** with `lint`. This step always runs to completion. Count issues by severity from `app/build/reports/lint-results-debug.xml`. Warnings alone don't fail the gate; errors do.
+2. **Unit tests** with `test`. Get counts from the JUnit XML results. `test` runs every build variant, so the same tests appear under both `testDebugUnitTest` and `testReleaseUnitTest`. Count only `**/build/test-results/testDebugUnitTest/*.xml` (one set per module, nested modules included), but report a failure from any variant. On failure, list each failing `Class.method` with its assertion message (no full stack traces), mark FAILED and stop.
+3. **Lint** with `lint`. This step always runs to completion. Count issues by severity from the XML reports. Each module writes its own report, so read every `**/build/reports/lint-results-debug.xml`, not just `app/`. Issues whose location is under `~/.gradle/caches` come from a dependency, not the app's code. Report them separately and suggest upgrading that library rather than editing code. Warnings alone don't fail the gate; errors do.
 
 Finish with a summary:
 
